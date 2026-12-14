@@ -1,0 +1,57 @@
+LAMPO - ricerca file veloce per Windows
+=======================================
+
+COME SI AVVIA
+1. Estrai la cartella "Lampo" dove preferisci (es. Documenti o Desktop).
+2. Doppio clic su Lampo.exe.
+   (Funziona su Windows 10 e 11 senza installare nulla: usa .NET Framework 4.8,
+   già presente in Windows.)
+3. Se Windows mostra "Windows ha protetto il PC": clic su "Ulteriori informazioni"
+   e poi "Esegui comunque" (succede con tutti i programmi nuovi non firmati).
+
+PRIMA INDICIZZAZIONE
+- Al primo avvio Lampo legge i nomi di tutti i file dei dischi collegati.
+- Consigliato: clic in basso a destra su "Indicizzazione veloce (amministratore)".
+  In modalità amministratore Lampo legge direttamente l'elenco dei file NTFS
+  e indicizza un disco intero in pochi secondi.
+  Senza amministratore funziona lo stesso, ma la prima volta può metterci qualche minuto.
+- L'indice viene salvato: agli avvii successivi la ricerca è subito disponibile
+  e intanto Lampo si aggiorna in sottofondo.
+- I file creati, rinominati o cancellati vengono rilevati mentre Lampo è aperto.
+- I dischi esterni collegati dopo vengono rilevati da soli entro circa 30 secondi.
+  Il tasto "Aggiorna indice" (o F5) rifà l'indice da capo.
+
+COME SI CERCA
+- Scrivi una o più parole, anche parziali e in qualsiasi ordine:
+    vasco alba          trova  "Vasco Rossi - Albachiara (Live).mp3"
+    spericolata vita    trova  "Vita Spericolata.flac"
+- Non conta maiuscolo/minuscolo, né accenti, né punteggiatura:
+    perche ci sei       trova  "Perché_non_ci_sei.mp3"
+    dellamore           trova  "Dell'amore.mp3"
+- Per estensione:   .mp3    oppure   *.flac    oppure   ext:mp3;wav;flac
+- Per escludere una parola mettici il meno davanti:   vasco -live
+
+FILTRI (in alto)
+- Tipo: Tutti, Audio, Video, Immagini, Documenti, Cartelle, Altri file.
+- Dove: Ovunque, Solo dischi interni, Solo dischi esterni, oppure un disco preciso.
+- "Cerca anche nei nomi delle cartelle": utile per la musica, es.
+  "vasco albachiara" trova il brano anche se "Vasco" è solo nel nome della cartella.
+
+TASTI E AZIONI
+- Invio o doppio clic: apre il file.
+- Ctrl+Invio: apre la cartella e seleziona il file.
+- Freccia giù: dalla casella di ricerca passa ai risultati.
+- Ctrl+C: copia i file (poi li incolli con Ctrl+V dove vuoi).
+- Ctrl+Maiusc+C: copia il percorso completo.
+- Trascinamento: puoi trascinare i brani dai risultati direttamente
+  nel tuo programma (player, software DJ, cartelle...).
+- Esc: svuota la ricerca.
+- Clic sull'intestazione "Nome" o "Cartella": cambia l'ordinamento.
+
+DOVE SALVA I DATI
+- %LOCALAPPDATA%\Lampo\indice.bin  (indice)  e  impostazioni.txt
+- Per disinstallare basta cancellare la cartella di Lampo e quella qui sopra.
+
+SORGENTE
+- Nella cartella "sorgente" c'è il codice C# (WinForms, .NET Framework 4.8).
+  Si compila con:  dotnet build -c Release
